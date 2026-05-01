@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stat Comparison Tool | CooperFlaggStats.com</title>
+  <meta name="description" content="Interactive NBA rookie stat comparison tool — compare Cooper Flagg side-by-side with any historical rookie." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tool-panel {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .player-select-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .player-select-box {
+      background: var(--light-gray);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .player-select-box label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--dark-gray);
+      margin-bottom: 8px;
+    }
+    .player-select-box select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--mid-gray);
+      border-radius: 7px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      background: white;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .player-select-box select:focus { outline: none; border-color: var(--mavs-blue); }
+    .vs-label {
+      text-align: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 40px;
+      color: var(--gold);
+      background: var(--mavs-navy);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .comparison-result {
+      overflow-x: auto;
+    }
+    .stat-compare-row {
+      display: grid;
+      grid-template-columns: 1fr 160px 1fr;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--mid-gray);
+      gap: 8px;
+    }
+    .stat-compare-row:last-child { border-bottom: none; }
+    .stat-compare-row .p1-val {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 30px;
+      color: var(--mavs-blue);
+      text-align: right;
+    }
+    .stat-compare-row .p2-val {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 30px;
+      color: var(--dark-gray);
+      text-align: left;
+    }
+    .stat-compare-row .cat-label {
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #888;
+      background: var(--light-gray);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .winner { color: var(--gold) !important; }
+    .player-header-row {
+      display: grid;
+      grid-template-columns: 1fr 160px 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .player-header-row .p-name {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 26px;
+      color: var(--mavs-navy);
+      line-height: 1;
+    }
+    .player-header-row .p-name.left { text-align: right; color: var(--mavs-blue); }
+    .advantage-bar {
+      margin-top: 20px;
+      background: var(--light-gray);
+      border-radius: 8px;
+      overflow: hidden;
+      height: 32px;
+      display: flex;
+    }
+    .adv-left { background: var(--mavs-blue); display:flex; align-items:center; justify-content:flex-end; padding-right:10px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; color:white; }
+    .adv-right { background: var(--dark-gray); display:flex; align-items:center; padding-left:10px; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; color:white; }
+    .edge-note { text-align:center; font-family:'Barlow Condensed',sans-serif; font-size:14px; color:var(--dark-gray); margin-top:8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">CF</div>
+        <div class="logo-text"><span>Cooper Flagg</span> Stats</div>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="overview.html">Season Overview</a></li>
+          <li><a href="gamelog.html">Game Log</a></li>
+          <li><a href="comparisons.html">Rookie Comparisons</a></li>
+          <li><a href="tool.html" class="active">Stat Tool</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-wrapper">
+
+      <div class="section-header">
+        <h2>Player <span>Stat Comparison Tool</span></h2>
+        <p>Select any NBA rookie to compare side-by-side with Cooper Flagg</p>
+      </div>
+
+      <div class="tool-panel">
+        <h2 class="card-title">Select Players to Compare</h2>
+
+        <div class="player-select-row">
+          <div class="player-select-box">
+            <label for="p1-select">Player 1</label>
+            <select id="p1-select" onchange="updateComparison()">
+              <option value="flagg">Cooper Flagg (2025-26)</option>
+              <option value="jordan">Michael Jordan (1984-85)</option>
+              <option value="lebron">LeBron James (2003-04)</option>
+              <option value="luka">Luka Doncic (2018-19)</option>
+              <option value="wemby">Victor Wembanyama (2023-24)</option>
+              <option value="zion">Zion Williamson (2019-20)</option>
+              <option value="shaq">Shaquille O'Neal (1992-93)</option>
+              <option value="kon">Kon Knueppel (2025-26)</option>
+            </select>
+          </div>
+          <div class="vs-label" aria-hidden="true">VS</div>
+          <div class="player-select-box">
+            <label for="p2-select">Player 2</label>
+            <select id="p2-select" onchange="updateComparison()">
+              <option value="luka">Luka Doncic (2018-19)</option>
+              <option value="flagg">Cooper Flagg (2025-26)</option>
+              <option value="jordan">Michael Jordan (1984-85)</option>
+              <option value="lebron">LeBron James (2003-04)</option>
+              <option value="wemby">Victor Wembanyama (2023-24)</option>
+              <option value="zion">Zion Williamson (2019-20)</option>
+              <option value="shaq">Shaquille O'Neal (1992-93)</option>
+              <option value="kon">Kon Knueppel (2025-26)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="comparison-result" aria-live="polite">
+          <div class="player-header-row">
+            <div class="p-name left" id="p1-name">Cooper Flagg</div>
+            <div></div>
+            <div class="p-name" id="p2-name">Luka Doncic</div>
+          </div>
+          <div id="stat-rows"></div>
+          <div class="advantage-bar" id="adv-bar" aria-label="Statistical advantage bar"></div>
+          <div class="edge-note" id="edge-note"></div>
+        </div>
+      </div>
+
+      <!-- FILTER NOTE -->
+      <div class="card">
+        <h2 class="card-title">About the Data</h2>
+        <div class="table-wrap">
+          <table aria-label="Rookie comparison player reference table">
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Draft Year</th>
+                <th scope="col">Pick</th>
+                <th scope="col">Team</th>
+                <th scope="col">Rookie PPG</th>
+                <th scope="col">ROY</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>Cooper Flagg</strong></td><td>2025</td><td>#1</td><td>Dallas</td><td>21.0</td><td>✅ Winner</td>
+              </tr>
+              <tr>
+                <td>Michael Jordan</td><td>1984</td><td>#3</td><td>Chicago</td><td>28.2</td><td>✅ Winner</td>
+              </tr>
+              <tr>
+                <td>LeBron James</td><td>2003</td><td>#1</td><td>Cleveland</td><td>20.9</td><td>✅ Winner</td>
+              </tr>
+              <tr>
+                <td>Luka Doncic</td><td>2018</td><td>#3</td><td>Dallas</td><td>21.2</td><td>✅ Winner</td>
+              </tr>
+              <tr>
+                <td>Victor Wembanyama</td><td>2023</td><td>#1</td><td>San Antonio</td><td>21.4</td><td>✅ Winner</td>
+              </tr>
+              <tr>
+                <td>Zion Williamson</td><td>2019</td><td>#1</td><td>New Orleans</td><td>22.5</td><td>❌ No</td>
+              </tr>
+              <tr>
+                <td>Shaquille O'Neal</td><td>1992</td><td>#1</td><td>Orlando</td><td>23.4</td><td>✅ Winner</td>
+              </tr>
+              <tr>
+                <td>Kon Knueppel</td><td>2025</td><td>#2</td><td>Charlotte</td><td>19.8</td><td>❌ 2nd Place</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:#888;margin-top:10px;">
+          Sources: <a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference.com</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>CooperFlaggStats.com</strong> — 2025-26 NBA Rookie Season Analysis</p>
+    <p>Data sourced from <a href="https://www.nba.com" target="_blank" rel="noopener">NBA.com</a>, <a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference.com</a>, and <a href="https://www.espn.com" target="_blank" rel="noopener">ESPN</a>.</p>
+    <p>Questions or feedback? <a href="mailto:contact@cooperflaggstats.com">contact@cooperflaggstats.com</a></p>
+  </footer>
+
+<script>
+const players = {
+  flagg:  { name:"Cooper Flagg",        season:"2025-26", pts:21.0, reb:6.7,  ast:4.5, stl:1.2, blk:0.9, fg:46.8, tp:29.5, ft:82.7, gp:70  },
+  jordan: { name:"Michael Jordan",      season:"1984-85", pts:28.2, reb:6.5,  ast:5.9, stl:2.4, blk:0.8, fg:51.5, tp:17.3, ft:84.5, gp:82  },
+  lebron: { name:"LeBron James",        season:"2003-04", pts:20.9, reb:5.5,  ast:5.9, stl:1.6, blk:0.7, fg:41.7, tp:29.0, ft:75.4, gp:79  },
+  luka:   { name:"Luka Doncic",         season:"2018-19", pts:21.2, reb:7.8,  ast:6.0, stl:1.1, blk:0.3, fg:42.7, tp:32.7, ft:71.3, gp:72  },
+  wemby:  { name:"V. Wembanyama",       season:"2023-24", pts:21.4, reb:10.6, ast:3.9, stl:1.2, blk:3.6, fg:46.5, tp:32.5, ft:76.9, gp:71  },
+  zion:   { name:"Zion Williamson",     season:"2019-20", pts:22.5, reb:6.3,  ast:2.1, stl:0.7, blk:0.5, fg:58.3, tp:30.0, ft:63.5, gp:24  },
+  shaq:   { name:"Shaquille O'Neal",    season:"1992-93", pts:23.4, reb:13.9, ast:1.9, stl:0.7, blk:3.5, fg:56.2, tp:0.0,  ft:59.2, gp:81  },
+  kon:    { name:"Kon Knueppel",        season:"2025-26", pts:19.8, reb:4.2,  ast:3.8, stl:0.9, blk:0.4, fg:45.1, tp:39.2, ft:87.4, gp:75  },
+};
+
+const cats = [
+  {key:"pts", label:"PPG", suffix:""},
+  {key:"reb", label:"RPG", suffix:""},
+  {key:"ast", label:"APG", suffix:""},
+  {key:"stl", label:"SPG", suffix:""},
+  {key:"blk", label:"BPG", suffix:""},
+  {key:"fg",  label:"FG%",  suffix:"%"},
+  {key:"tp",  label:"3P%",  suffix:"%"},
+  {key:"ft",  label:"FT%",  suffix:"%"},
+  {key:"gp",  label:"GP",   suffix:""},
+];
+
+function updateComparison() {
+  const p1 = players[document.getElementById('p1-select').value];
+  const p2 = players[document.getElementById('p2-select').value];
+
+  document.getElementById('p1-name').textContent = p1.name;
+  document.getElementById('p2-name').textContent = p2.name;
+
+  let p1wins = 0, p2wins = 0;
+  const rows = document.getElementById('stat-rows');
+  rows.innerHTML = '';
+
+  cats.forEach(c => {
+    const v1 = p1[c.key], v2 = p2[c.key];
+    const p1better = v1 > v2;
+    const p2better = v2 > v1;
+    if (p1better) p1wins++;
+    if (p2better) p2wins++;
+
+    const row = document.createElement('div');
+    row.className = 'stat-compare-row';
+    row.innerHTML = `
+      <div class="p1-val ${p1better ? 'winner' : ''}">${v1}${c.suffix}</div>
+      <div class="cat-label">${c.label}</div>
+      <div class="p2-val ${p2better ? 'winner' : ''}">${v2}${c.suffix}</div>
+    `;
+    rows.appendChild(row);
+  });
+
+  // Advantage bar
+  const total = p1wins + p2wins || 1;
+  const p1pct = Math.round((p1wins / total) * 100);
+  const p2pct = 100 - p1pct;
+  const bar = document.getElementById('adv-bar');
+  bar.innerHTML = `
+    <div class="adv-left" style="width:${p1pct}%">${p1wins} cats</div>
+    <div class="adv-right" style="width:${p2pct}%">${p2wins} cats</div>
+  `;
+  const leader = p1wins > p2wins ? p1.name : p2wins > p1wins ? p2.name : "Even";
+  document.getElementById('edge-note').textContent =
+    p1wins === p2wins
+      ? `Perfectly even — ${p1wins} categories each`
+      : `Edge: ${leader} wins ${Math.max(p1wins,p2wins)} of ${cats.length} statistical categories`;
+}
+
+updateComparison();
+</script>
+
+</body>
+</html>

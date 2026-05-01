@@ -1,0 +1,758 @@
+/* ===========================
+   COOPER FLAGG STATS SITE
+   NBA Blue & Gold Theme
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap');
+
+:root {
+  --nba-blue: #006BB6;
+  --nba-navy: #00285E;
+  --nba-red: #C8102E;
+  --mavs-blue: #00538C;
+  --mavs-silver: #B8C4CA;
+  --mavs-navy: #002B5E;
+  --gold: #FFD700;
+  --gold-light: #FFE44D;
+  --white: #FFFFFF;
+  --light-gray: #F4F6F8;
+  --mid-gray: #D0D8DF;
+  --dark-gray: #3A4A5C;
+  --text-dark: #0D1B2A;
+  --shadow: 0 4px 20px rgba(0,40,94,0.18);
+  --card-bg: #FFFFFF;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: linear-gradient(160deg, #00285E 0%, #003F88 40%, #00538C 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+}
+
+/* ---- HEADER / NAV ---- */
+header {
+  background: var(--mavs-navy);
+  border-bottom: 4px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.35);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 68px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  color: var(--mavs-navy);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo-text {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.logo-text span {
+  color: var(--gold);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+nav ul li a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--mavs-silver);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: var(--gold);
+  color: var(--mavs-navy);
+}
+
+/* ---- MAIN PAGE WRAPPER ---- */
+.page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+/* ---- HERO ---- */
+.hero {
+  background: linear-gradient(135deg, var(--mavs-navy) 0%, var(--mavs-blue) 60%, #006BB6 100%);
+  border-radius: var(--radius);
+  padding: 60px 48px;
+  margin-bottom: 36px;
+  border: 2px solid rgba(255,215,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "32";
+  position: absolute;
+  right: -10px;
+  top: -30px;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 280px;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--mavs-navy);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 72px;
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  color: var(--mavs-silver);
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.hero-stats-row {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat .num {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 52px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat .lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  color: var(--mavs-silver);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ---- CARDS ---- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.card-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 28px;
+  color: var(--mavs-navy);
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 10px;
+}
+
+/* ---- STAT GRID ---- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: var(--light-gray);
+  border-radius: 8px;
+  padding: 18px 12px;
+  text-align: center;
+  border-top: 4px solid var(--mavs-blue);
+  transition: transform 0.2s;
+}
+
+.stat-box:hover { transform: translateY(-3px); }
+
+.stat-box.gold-top { border-top-color: var(--gold); }
+
+.stat-box .val {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 42px;
+  color: var(--mavs-navy);
+  line-height: 1;
+}
+
+.stat-box .lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  color: var(--dark-gray);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ---- TABLES ---- */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead tr {
+  background: var(--mavs-navy);
+  color: var(--white);
+}
+
+thead th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+thead th:first-child { text-align: left; padding-left: 16px; }
+
+tbody tr { border-bottom: 1px solid var(--mid-gray); transition: background 0.15s; }
+tbody tr:nth-child(even) { background: var(--light-gray); }
+tbody tr:hover { background: rgba(0,83,140,0.08); }
+
+tbody td {
+  padding: 10px 10px;
+  text-align: center;
+  color: var(--text-dark);
+}
+
+tbody td:first-child { text-align: left; padding-left: 16px; font-weight: 600; }
+
+.win { color: #1a8f3c; font-weight: 700; }
+.loss { color: var(--nba-red); font-weight: 700; }
+
+.highlight-row { background: rgba(255,215,0,0.12) !important; }
+
+/* ---- BAR CHARTS ---- */
+.bar-chart { margin: 8px 0 20px; }
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bar-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  width: 130px;
+  flex-shrink: 0;
+  color: var(--dark-gray);
+}
+
+.bar-track {
+  flex: 1;
+  background: var(--light-gray);
+  border-radius: 4px;
+  height: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  transition: width 1s ease;
+}
+
+.bar-fill.flagg { background: linear-gradient(90deg, var(--mavs-navy), var(--mavs-blue)); }
+.bar-fill.jordan { background: linear-gradient(90deg, #CC0000, #8B0000); }
+.bar-fill.luka { background: linear-gradient(90deg, #1D428A, #006BB6); }
+.bar-fill.lebron { background: linear-gradient(90deg, #552583, #FDB927); }
+.bar-fill.wemby { background: linear-gradient(90deg, #C4CED4, #8A9BA8); color: #333; }
+.bar-fill.zion { background: linear-gradient(90deg, #0C2340, #C9082A); }
+
+/* ---- FILTER / TOOL SECTION ---- */
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filter-row label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  color: var(--dark-gray);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.filter-row select,
+.filter-row input[type="text"] {
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 2px solid var(--mid-gray);
+  border-radius: 6px;
+  background: white;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-row select:focus,
+.filter-row input[type="text"]:focus {
+  outline: none;
+  border-color: var(--mavs-blue);
+}
+
+/* ---- COMPARISON SIDE BY SIDE ---- */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: start;
+}
+
+.compare-player {
+  background: var(--light-gray);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.compare-player.flagg-side {
+  background: linear-gradient(160deg, var(--mavs-navy) 0%, var(--mavs-blue) 100%);
+  color: white;
+}
+
+.compare-player h3 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.compare-player.flagg-side h3 { color: var(--gold); }
+
+.compare-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 36px;
+  color: var(--gold);
+  padding: 0 16px;
+  background: var(--mavs-navy);
+  align-self: stretch;
+  min-width: 60px;
+}
+
+.compare-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 15px;
+}
+
+.compare-player:not(.flagg-side) .compare-stat-row {
+  border-bottom-color: var(--mid-gray);
+}
+
+.compare-stat-row .cat {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.compare-stat-row .val { font-weight: 700; font-size: 18px; }
+.compare-player.flagg-side .compare-stat-row .val { color: var(--gold); }
+
+/* ---- FORM ---- */
+.form-section { background: var(--light-gray); border-radius: var(--radius); padding: 28px; }
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--mavs-navy);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--mid-gray);
+  border-radius: 7px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--mavs-blue);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.radio-group, .checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-group label, .checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 0;
+}
+
+.btn {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 20px;
+  letter-spacing: 2px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--mavs-navy);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* ---- SECTION HEADER ---- */
+.section-header {
+  text-align: center;
+  padding: 40px 0 30px;
+}
+
+.section-header h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 48px;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+.section-header h2 span { color: var(--gold); }
+
+.section-header p {
+  color: var(--mavs-silver);
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* ---- PAGE QUICK LINKS ---- */
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.quick-link-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  transition: background 0.2s, transform 0.2s;
+  display: block;
+}
+
+.quick-link-card:hover {
+  background: rgba(255,215,0,0.15);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.quick-link-card .icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.quick-link-card .title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* ---- RECORDS BANNER ---- */
+.records-banner {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.records-banner .trophy { font-size: 36px; }
+
+.records-banner h3 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 24px;
+  color: var(--mavs-navy);
+  letter-spacing: 1px;
+}
+
+.records-banner ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 4px;
+}
+
+.records-banner ul li {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  color: var(--mavs-navy);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.records-banner ul li::before { content: "★"; color: var(--mavs-navy); }
+
+/* ---- MILESTONE TIMELINE ---- */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--gold), var(--mavs-blue));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--mavs-navy);
+}
+
+.timeline-item .date {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mavs-blue);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.timeline-item .milestone {
+  font-size: 15px;
+  color: var(--text-dark);
+  margin-top: 2px;
+}
+
+/* ---- ANALYSIS CARDS ---- */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.analysis-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--mavs-blue);
+}
+
+.analysis-card.gold { border-left-color: var(--gold); }
+.analysis-card.red { border-left-color: var(--nba-red); }
+.analysis-card.green { border-left-color: #1a8f3c; }
+
+.analysis-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  color: var(--mavs-navy);
+  margin-bottom: 10px;
+}
+
+.analysis-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--dark-gray);
+}
+
+/* ---- VIDEO PLACEHOLDER ---- */
+.video-container {
+  background: var(--mavs-navy);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255,215,0,0.3);
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--mavs-navy);
+  border-top: 3px solid var(--gold);
+  padding: 28px 24px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+footer p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  color: var(--mavs-silver);
+  margin-bottom: 6px;
+}
+
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+footer a:hover { text-decoration: underline; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero h1 { font-size: 48px; }
+  .hero-stats-row { gap: 18px; }
+  .hero { padding: 36px 24px; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-vs { min-width: unset; padding: 10px; }
+  .page-wrapper { padding: 20px 14px 40px; }
+}

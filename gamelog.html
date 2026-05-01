@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Log | CooperFlaggStats.com</title>
+  <meta name="description" content="Cooper Flagg game-by-game box score log for the 2025-26 NBA rookie season." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .log-controls { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; align-items:center; }
+    .log-controls label { font-family:'Barlow Condensed',sans-serif; font-weight:600; color:var(--dark-gray); font-size:14px; }
+    .log-controls select { font-family:'Barlow',sans-serif; font-size:13px; padding:7px 10px; border:2px solid var(--mid-gray); border-radius:6px; background:white; cursor:pointer; }
+    .sort-btn { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; background:var(--mavs-navy); color:white; border:none; border-radius:6px; padding:7px 14px; cursor:pointer; letter-spacing:.5px; }
+    .sort-btn:hover { background:var(--mavs-blue); }
+    .high-game { color: var(--gold) !important; font-weight:800 !important; }
+    #game-count { font-family:'Barlow Condensed',sans-serif; font-size:14px; color:var(--dark-gray); margin-left:auto; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">CF</div>
+        <div class="logo-text"><span>Cooper Flagg</span> Stats</div>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="overview.html">Season Overview</a></li>
+          <li><a href="gamelog.html" class="active">Game Log</a></li>
+          <li><a href="comparisons.html">Rookie Comparisons</a></li>
+          <li><a href="tool.html">Stat Tool</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-wrapper">
+
+      <div class="section-header">
+        <h2>Game Log / <span>Box Score</span></h2>
+        <p>Cooper Flagg · 2025-26 Regular Season · Dallas Mavericks</p>
+      </div>
+
+      <!-- QUICK STAT BOXES -->
+      <div class="stat-grid" style="margin-bottom:28px;" role="list" aria-label="Season game averages">
+        <div class="stat-box gold-top" role="listitem"><div class="val">21.0</div><div class="lbl">PPG Avg</div></div>
+        <div class="stat-box" role="listitem"><div class="val">51</div><div class="lbl">Season High PTS</div></div>
+        <div class="stat-box" role="listitem"><div class="val">70</div><div class="lbl">Games</div></div>
+        <div class="stat-box gold-top" role="listitem"><div class="val">2</div><div class="lbl">Games Under 10 PTS</div></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2025-26 Game Log</h2>
+
+        <!-- FILTERS -->
+        <div class="log-controls" role="search" aria-label="Game log filters">
+          <label for="result-filter">Result:</label>
+          <select id="result-filter" onchange="filterLog()">
+            <option value="all">All Games</option>
+            <option value="W">Wins</option>
+            <option value="L">Losses</option>
+          </select>
+          <label for="pts-filter">Min PTS:</label>
+          <select id="pts-filter" onchange="filterLog()">
+            <option value="0">Any</option>
+            <option value="20">20+</option>
+            <option value="25">25+</option>
+            <option value="30">30+</option>
+            <option value="40">40+</option>
+          </select>
+          <button class="sort-btn" onclick="resetFilters()">Reset</button>
+          <span id="game-count">Showing 25 games</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="game-log-table" aria-label="Cooper Flagg 2025-26 game log">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Date</th>
+                <th scope="col">Opponent</th>
+                <th scope="col">Result</th>
+                <th scope="col">MIN</th>
+                <th scope="col">PTS</th>
+                <th scope="col">REB</th>
+                <th scope="col">AST</th>
+                <th scope="col">STL</th>
+                <th scope="col">BLK</th>
+                <th scope="col">FG</th>
+                <th scope="col">3P</th>
+                <th scope="col">FT</th>
+                <th scope="col">+/-</th>
+              </tr>
+            </thead>
+            <tbody id="log-body">
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:#888;margin-top:10px;">
+          ★ = Career high or notable performance &nbsp;|&nbsp; 
+          Data sourced from <a href="https://www.basketball-reference.com/players/f/flaggco01.html" target="_blank" rel="noopener">Basketball-Reference.com</a>
+        </p>
+      </div>
+
+      <!-- INDIVIDUAL GAME NOTE -->
+      <div class="card" id="game-detail">
+        <h2 class="card-title">Notable Box Score Spotlight</h2>
+        <div class="compare-grid" style="grid-template-columns:1fr 1fr; gap:20px;">
+          <div style="background:var(--light-gray); border-radius:8px; padding:20px;">
+            <h3 style="font-family:'Bebas Neue',cursive; font-size:24px; color:var(--mavs-navy); margin-bottom:6px;">Apr 3, 2026 — vs. Orlando Magic</h3>
+            <p style="font-family:'Barlow Condensed',sans-serif; font-size:14px; color:var(--dark-gray); margin-bottom:14px;">Dallas Mavericks 127, Orlando Magic 138 · L</p>
+            <table style="width:100%;font-size:14px;" aria-label="Flagg box score vs Orlando April 3">
+              <thead><tr style="background:var(--mavs-navy); color:white;">
+                <th style="padding:8px 10px; text-align:left;">Stat</th><th style="padding:8px 10px;">Value</th>
+              </tr></thead>
+              <tbody>
+                <tr><td style="padding:7px 10px;">Points</td><td style="padding:7px 10px; text-align:center; font-weight:700; color:var(--nba-red);">51 ★</td></tr>
+                <tr style="background:var(--light-gray);"><td style="padding:7px 10px;">FG</td><td style="padding:7px 10px; text-align:center;">19-30</td></tr>
+                <tr><td style="padding:7px 10px;">FT</td><td style="padding:7px 10px; text-align:center;">7-7</td></tr>
+                <tr style="background:var(--light-gray);"><td style="padding:7px 10px;">Rebounds</td><td style="padding:7px 10px; text-align:center;">8</td></tr>
+                <tr><td style="padding:7px 10px;">Assists</td><td style="padding:7px 10px; text-align:center;">4</td></tr>
+                <tr style="background:var(--light-gray);"><td style="padding:7px 10px;">Steals</td><td style="padding:7px 10px; text-align:center;">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="background:var(--light-gray); border-radius:8px; padding:20px;">
+            <h3 style="font-family:'Bebas Neue',cursive; font-size:24px; color:var(--mavs-navy); margin-bottom:6px;">Apr 5, 2026 — vs. Los Angeles Lakers</h3>
+            <p style="font-family:'Barlow Condensed',sans-serif; font-size:14px; color:var(--dark-gray); margin-bottom:14px;">Dallas Mavericks 134, Los Angeles Lakers 128 · W</p>
+            <table style="width:100%;font-size:14px;" aria-label="Flagg box score vs Lakers April 5">
+              <thead><tr style="background:var(--mavs-navy); color:white;">
+                <th style="padding:8px 10px; text-align:left;">Stat</th><th style="padding:8px 10px;">Value</th>
+              </tr></thead>
+              <tbody>
+                <tr><td style="padding:7px 10px;">Points</td><td style="padding:7px 10px; text-align:center; font-weight:700; color:var(--nba-red);">45 ★</td></tr>
+                <tr style="background:var(--light-gray);"><td style="padding:7px 10px;">FG</td><td style="padding:7px 10px; text-align:center;">17-28</td></tr>
+                <tr><td style="padding:7px 10px;">FT</td><td style="padding:7px 10px; text-align:center;">6-7</td></tr>
+                <tr style="background:var(--light-gray);"><td style="padding:7px 10px;">Rebounds</td><td style="padding:7px 10px; text-align:center;">9</td></tr>
+                <tr><td style="padding:7px 10px;">Assists</td><td style="padding:7px 10px; text-align:center;">6</td></tr>
+                <tr style="background:var(--light-gray);"><td style="padding:7px 10px;">Steals</td><td style="padding:7px 10px; text-align:center;">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>CooperFlaggStats.com</strong> — 2025-26 NBA Rookie Season Analysis</p>
+    <p>Data sourced from <a href="https://www.nba.com" target="_blank" rel="noopener">NBA.com</a>, <a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference.com</a>, and <a href="https://www.espn.com" target="_blank" rel="noopener">ESPN</a>.</p>
+    <p>Questions or feedback? <a href="mailto:contact@cooperflaggstats.com">contact@cooperflaggstats.com</a></p>
+  </footer>
+
+<script>
+// Sample game log data (25 representative games from 2025-26 season)
+const games = [
+  {g:1, date:"Oct 22, 2025", opp:"vs. PHX", res:"W", min:34, pts:22, reb:7, ast:4, stl:2, blk:1, fg:"8-18", tp:"1-4", ft:"5-6", pm:"+8"},
+  {g:2, date:"Oct 25, 2025", opp:"at MEM", res:"L", min:36, pts:18, reb:9, ast:5, stl:1, blk:0, fg:"6-16", tp:"0-3", ft:"6-8", pm:"-6"},
+  {g:3, date:"Oct 28, 2025", opp:"vs. SAS", res:"W", min:35, pts:42, reb:6, ast:3, stl:1, blk:2, fg:"15-24", tp:"2-5", ft:"10-11", pm:"+14", high:true},
+  {g:4, date:"Oct 30, 2025", opp:"at OKC", res:"L", min:34, pts:16, reb:5, ast:6, stl:0, blk:1, fg:"6-15", tp:"1-4", ft:"3-4", pm:"-12"},
+  {g:5, date:"Nov 3, 2025", opp:"vs. HOU", res:"W", min:33, pts:25, reb:8, ast:4, stl:2, blk:0, fg:"10-19", tp:"1-3", ft:"4-4", pm:"+5"},
+  {g:6, date:"Nov 8, 2025", opp:"at GSW", res:"W", min:36, pts:30, reb:6, ast:7, stl:1, blk:1, fg:"11-21", tp:"2-5", ft:"6-7", pm:"+18"},
+  {g:7, date:"Nov 12, 2025", opp:"vs. DEN", res:"L", min:37, pts:27, reb:10, ast:5, stl:0, blk:2, fg:"10-22", tp:"1-4", ft:"6-8", pm:"-4"},
+  {g:8, date:"Nov 16, 2025", opp:"at LAL", res:"W", min:34, pts:35, reb:7, ast:6, stl:3, blk:0, fg:"13-23", tp:"2-5", ft:"7-8", pm:"+11"},
+  {g:9, date:"Nov 20, 2025", opp:"vs. MIN", res:"L", min:35, pts:19, reb:6, ast:3, stl:1, blk:1, fg:"7-17", tp:"0-4", ft:"5-6", pm:"-9"},
+  {g:10, date:"Nov 25, 2025", opp:"at CLE", res:"L", min:36, pts:23, reb:7, ast:5, stl:1, blk:0, fg:"9-20", tp:"1-3", ft:"4-5", pm:"-7"},
+  {g:11, date:"Dec 1, 2025", opp:"vs. BOS", res:"L", min:37, pts:28, reb:8, ast:4, stl:2, blk:1, fg:"10-21", tp:"2-6", ft:"6-8", pm:"-3"},
+  {g:12, date:"Dec 7, 2025", opp:"at NYK", res:"L", min:34, pts:21, reb:6, ast:5, stl:1, blk:2, fg:"8-18", tp:"1-3", ft:"4-5", pm:"-6"},
+  {g:13, date:"Dec 15, 2025", opp:"vs. MIA", res:"W", min:33, pts:33, reb:9, ast:6, stl:2, blk:1, fg:"12-22", tp:"1-4", ft:"8-9", pm:"+16"},
+  {g:14, date:"Dec 20, 2025", opp:"at ATL", res:"W", min:35, pts:26, reb:7, ast:8, stl:1, blk:0, fg:"10-19", tp:"2-5", ft:"4-4", pm:"+9"},
+  {g:15, date:"Jan 5, 2026", opp:"vs. ORL", res:"L", min:36, pts:20, reb:5, ast:4, stl:2, blk:1, fg:"7-16", tp:"0-3", ft:"6-7", pm:"-8"},
+  {g:16, date:"Jan 14, 2026", opp:"at CHI", res:"W", min:34, pts:32, reb:8, ast:5, stl:3, blk:0, fg:"12-21", tp:"2-4", ft:"6-7", pm:"+13"},
+  {g:17, date:"Jan 22, 2026", opp:"vs. POR", res:"W", min:32, pts:18, reb:7, ast:6, stl:1, blk:2, fg:"7-14", tp:"0-2", ft:"4-4", pm:"+10"},
+  {g:18, date:"Feb 3, 2026", opp:"at SAS", res:"L", min:37, pts:38, reb:9, ast:5, stl:2, blk:1, fg:"14-26", tp:"3-7", ft:"7-9", pm:"-2"},
+  {g:19, date:"Feb 11, 2026", opp:"vs. TOR", res:"W", min:34, pts:24, reb:6, ast:4, stl:1, blk:1, fg:"9-19", tp:"1-4", ft:"5-6", pm:"+7"},
+  {g:20, date:"Mar 6, 2026", opp:"at BOS", res:"L", min:36, pts:22, reb:8, ast:4, stl:2, blk:0, fg:"8-19", tp:"1-3", ft:"5-5", pm:"-20"},
+  {g:21, date:"Mar 15, 2026", opp:"at CLE", res:"W", min:37, pts:29, reb:9, ast:7, stl:1, blk:2, fg:"11-22", tp:"1-4", ft:"6-7", pm:"+10"},
+  {g:22, date:"Mar 28, 2026", opp:"at POR", res:"W", min:33, pts:21, reb:6, ast:5, stl:2, blk:1, fg:"8-16", tp:"1-3", ft:"4-5", pm:"+7"},
+  {g:23, date:"Apr 3, 2026", opp:"vs. ORL", res:"L", min:38, pts:51, reb:8, ast:4, stl:2, blk:0, fg:"19-30", tp:"2-6", ft:"11-11", pm:"-11", high:true},
+  {g:24, date:"Apr 5, 2026", opp:"vs. LAL", res:"W", min:37, pts:45, reb:9, ast:6, stl:1, blk:1, fg:"17-28", tp:"3-7", ft:"8-10", pm:"+6", high:true},
+  {g:25, date:"Apr 12, 2026", opp:"vs. CHI", res:"W", min:9, pts:10, reb:4, ast:1, stl:1, blk:0, fg:"4-8", tp:"0-1", ft:"2-2", pm:"+21"},
+];
+
+let filtered = [...games];
+
+function renderTable() {
+  const tbody = document.getElementById('log-body');
+  tbody.innerHTML = '';
+  filtered.forEach(g => {
+    const row = document.createElement('tr');
+    if (g.high) row.classList.add('highlight-row');
+    row.innerHTML = `
+      <td>${g.g}</td>
+      <td>${g.date}</td>
+      <td>${g.opp}</td>
+      <td class="${g.res==='W'?'win':'loss'}">${g.res}</td>
+      <td>${g.min}</td>
+      <td class="${g.high?'high-game':''}">${g.pts}${g.high?' ★':''}</td>
+      <td>${g.reb}</td>
+      <td>${g.ast}</td>
+      <td>${g.stl}</td>
+      <td>${g.blk}</td>
+      <td>${g.fg}</td>
+      <td>${g.tp}</td>
+      <td>${g.ft}</td>
+      <td>${g.pm}</td>
+    `;
+    tbody.appendChild(row);
+  });
+  document.getElementById('game-count').textContent = `Showing ${filtered.length} games`;
+}
+
+function filterLog() {
+  const res = document.getElementById('result-filter').value;
+  const minPts = parseInt(document.getElementById('pts-filter').value);
+  filtered = games.filter(g =>
+    (res === 'all' || g.res === res) && g.pts >= minPts
+  );
+  renderTable();
+}
+
+function resetFilters() {
+  document.getElementById('result-filter').value = 'all';
+  document.getElementById('pts-filter').value = '0';
+  filtered = [...games];
+  renderTable();
+}
+
+renderTable();
+</script>
+
+</body>
+</html>
